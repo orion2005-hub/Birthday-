@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        /* Mobile Container Optimization */
+        .card-container {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            max-width: 360px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #ff758f;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .cake {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        p {
+            color: #594a4e;
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        /* Falling Hearts Animation */
+        .heart {
+            position: fixed;
+            color: #ff758f;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+            z-index: 1;
+            user-select: none;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <h1>Happy Birthday! 🎂</h1>
+        <!-- ဒီနေရာမှာ ကောင်မလေးနာမည် ပြောင်းပါ -->
+        <div class="subtitle">Dear [သူ့နာမည်လေးရေးရန်] ❤️</div>
+        
+        <div class="cake">🎂✨</div>
+        
+        <!-- ဒီနေရာမှာ ကိုယ်ပြောချင်တဲ့ စာသားလေး ပြောင်းရေးပါ -->
+        <p>
+            ဒီနေ့မွေးနေ့ကစပြီး နောင်နှစ်ပေါင်းများစွာတိုင် ပျော်ရွှင်ပါစေ။ 
+            ဘေးနားမှာ အမြဲရှိပေးလို့ ကျေးဇူးတင်ပါတယ်ခင်ဗျာ။ 
+            ချစ်ရတဲ့... တသက်စာ။ 🥰
+        </p>
+        
+        <button class="btn" onclick="celebrate()">Click Me! ✨</button>
+    </div>
+
+    <script>
+        // ဖုန်း screen ထဲမှာ နှလုံးသားလေးတွေ ကြွေကျမယ့် function
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        
+        // စက္ကန့်ဝက်တိုင်း နှလုံးသားအသစ် ထွက်လာစေရန်
+        setInterval(createHeart, 400);
+
+        // ခလုတ်နှိပ်ရင် အသံဖြစ်စေ၊ စာပြောင်းတာဖြစ်စေ လုပ်ဖို့
+        function celebrate() {
+            alert("Happy Birthday ဘေဘီရေ! 🥳🎉");
+        }
+    </script>
+</body>
+</html>
